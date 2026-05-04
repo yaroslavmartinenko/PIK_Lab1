@@ -1,0 +1,260 @@
+<Window x:Class="SurveyWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Форма опитування — WPF"
+        Width="700" Height="620"
+        MinWidth="560" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F8">
+
+    <Window.Resources>
+
+        <!-- Rounded TextBox -->
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Height"          Value="36"/>
+            <Setter Property="Padding"         Value="10,0"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="Background"      Value="White"/>
+            <Setter Property="BorderBrush"     Value="#CFD8DC"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin"          Value="0,6,0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush"     Value="#00897B"/>
+                                <Setter TargetName="bd" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Multiline TextBox -->
+        <Style x:Key="MultiBox" BasedOn="{StaticResource InputBox}" TargetType="TextBox">
+            <Setter Property="Height"                  Value="80"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="TextWrapping"            Value="Wrap"/>
+            <Setter Property="AcceptsReturn"           Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="Padding"                 Value="10,8"/>
+        </Style>
+
+        <!-- Question label -->
+        <Style x:Key="QLabel" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#37474F"/>
+            <Setter Property="Margin"     Value="0,12,0,0"/>
+        </Style>
+
+        <!-- Inline error message -->
+        <Style x:Key="ErrText" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="11"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#C62828"/>
+            <Setter Property="Margin"     Value="4,3,0,0"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+
+        <!-- Primary button (teal, rounded) -->
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background"      Value="#00695C"/>
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="Height"          Value="38"/>
+            <Setter Property="Width"           Value="172"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="7" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#00796B"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#004D40"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary button (white, rounded border) -->
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Background"      Value="White"/>
+            <Setter Property="Foreground"      Value="#546E7A"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="FontFamily"      Value="Segoe UI"/>
+            <Setter Property="Height"          Value="38"/>
+            <Setter Property="Width"           Value="110"/>
+            <Setter Property="BorderBrush"     Value="#B0BEC5"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7" Padding="12,0">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#ECEFF1"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#CFD8DC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────── -->
+        <Border Grid.Row="0" Padding="28,18,28,16">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#00897B" Offset="0"/>
+                    <GradientStop Color="#004D40" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="Форма опитування"
+                           FontSize="22" FontWeight="Bold" FontFamily="Segoe UI"
+                           Foreground="White" HorizontalAlignment="Center"/>
+                <TextBlock Text="Заповніть усі поля та натисніть «Зберегти відповіді»"
+                           FontSize="12" FontFamily="Segoe UI"
+                           Foreground="#B2DFDB"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ── Content ─────────────────────────────────────── -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,8,30,16">
+
+                <!-- Q1: Name -->
+                <TextBlock Style="{StaticResource QLabel}" Text="1. Ім'я та прізвище:"/>
+                <TextBox x:Name="txtQ1" Style="{StaticResource InputBox}"/>
+
+                <!-- Q2: Age (numeric, 16–99) -->
+                <TextBlock Style="{StaticResource QLabel}" Text="2. Вік:"/>
+                <TextBox x:Name="txtQ2" Style="{StaticResource InputBox}"
+                         PreviewTextInput="NumericOnly_PreviewInput"
+                         DataObject.Pasting="NumericOnly_Pasting"
+                         TextChanged="Age_TextChanged"/>
+                <TextBlock x:Name="errQ2" Style="{StaticResource ErrText}"
+                           Text="&#9888;  Вік має бути від 16 до 99"/>
+
+                <!-- Q3: City -->
+                <TextBlock Style="{StaticResource QLabel}" Text="3. Місто проживання:"/>
+                <TextBox x:Name="txtQ3" Style="{StaticResource InputBox}"/>
+
+                <!-- Q4: Institution -->
+                <TextBlock Style="{StaticResource QLabel}"
+                           Text="4. Навчальний заклад / організація:"/>
+                <TextBox x:Name="txtQ4" Style="{StaticResource InputBox}"/>
+
+                <!-- Q5: Course (numeric, 1–6) -->
+                <TextBlock Style="{StaticResource QLabel}" Text="5. Курс навчання (1–6):"/>
+                <TextBox x:Name="txtQ5" Style="{StaticResource InputBox}"
+                         PreviewTextInput="NumericOnly_PreviewInput"
+                         DataObject.Pasting="NumericOnly_Pasting"
+                         TextChanged="Course_TextChanged"/>
+                <TextBlock x:Name="errQ5" Style="{StaticResource ErrText}"
+                           Text="&#9888;  Курс має бути від 1 до 6"/>
+
+                <!-- Q6: Grade (numeric, 1–100) -->
+                <TextBlock Style="{StaticResource QLabel}"
+                           Text="6. Середній бал успішності (1–100):"/>
+                <TextBox x:Name="txtQ6" Style="{StaticResource InputBox}"
+                         PreviewTextInput="NumericOnly_PreviewInput"
+                         DataObject.Pasting="NumericOnly_Pasting"
+                         TextChanged="Grade_TextChanged"/>
+                <TextBlock x:Name="errQ6" Style="{StaticResource ErrText}"
+                           Text="&#9888;  Бал має бути від 1 до 100"/>
+
+                <!-- Q7: Favorite subject -->
+                <TextBlock Style="{StaticResource QLabel}"
+                           Text="7. Улюблена навчальна дисципліна:"/>
+                <TextBox x:Name="txtQ7" Style="{StaticResource InputBox}"/>
+
+                <!-- Q8: Feedback (multiline) -->
+                <TextBlock Style="{StaticResource QLabel}"
+                           Text="8. Відгук про навчальний процес:"/>
+                <TextBox x:Name="txtQ8" Style="{StaticResource MultiBox}"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ── Footer ──────────────────────────────────────── -->
+        <Border Grid.Row="2" Background="#ECEFF1"
+                BorderBrush="#CFD8DC" BorderThickness="0,1,0,0"
+                Padding="30,11">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="lblStatus" Grid.Column="0"
+                           FontSize="11" FontStyle="Italic"
+                           Foreground="#2E7D32" VerticalAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <Button Grid.Column="1"
+                        Style="{StaticResource SecondaryBtn}"
+                        Content="Очистити"
+                        Click="btnClear_Click"/>
+
+                <Button Grid.Column="3"
+                        Style="{StaticResource PrimaryBtn}"
+                        Content="Зберегти відповіді"
+                        Click="btnSave_Click"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
